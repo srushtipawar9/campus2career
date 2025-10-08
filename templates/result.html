@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Placement Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+    <style>
+       /* result.css - More Attractive & Modern Design Update */
+
+/* Global Variables (Easy color changes) */
+:root {
+    --primary-color: #007bff; /* Vibrant Blue */
+    --secondary-color: #6c757d;
+    --background-light: #e9f0f9; /* Very light, soft background */
+    --card-background: #ffffff;
+    --text-color: #343a40;
+    --shadow-soft: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Base Styles */
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background-color: var(--card-background);
+    padding: 20px 5%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.0rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+header nav a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: 600;
+    padding: 10px 20px;
+    border: 1px solid var(--primary-color);
+    border-radius: 25px; /* Pill shape button */
+    transition: all 0.3s ease;
+}
+
+header nav a:hover {
+    background-color: var(--primary-color);
+    color: var(--card-background);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+
+/* Result Section - Main Content Container */
+.result-section {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: var(--card-background);
+    border-radius: 16px; /* Smoother corners */
+    box-shadow: var(--shadow-soft);
+}
+
+.result-section h2 {
+    color: var(--text-color);
+    border-bottom: 3px solid var(--primary-color);
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* Prediction Summary Details */
+.result-section p {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+.result-section p strong {
+    color: var(--secondary-color);
+    min-width: 220px;
+    display: inline-block;
+}
+
+/* General Headings */
+h3 {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+    margin-top: 35px;
+    margin-bottom: 20px;
+    /* Clean line separator instead of side border */
+    border-bottom: 2px solid rgba(0, 123, 255, 0.2); 
+    padding-bottom: 5px;
+}
+
+/* Academic Overview Box (using existing class) */
+.highlight-box {
+    background: #f0f7ff; /* Lighter shade of blue background */
+    border-left: 6px solid var(--primary-color);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.highlight-box p {
+    margin: 5px 0;
+}
+
+/* Lists (Skills, Gaps, Recommendations, Suggestions) */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+ul li {
+    background: #f8f9fa; /* Very light background for items */
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+}
+
+ul li:hover {
+    background-color: #eff3f6;
+    transform: translateX(3px); /* Subtle hover effect */
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    background-color: #343a40; /* Darker, modern grey */
+    color: var(--background-light);
+    font-size: 0.95rem;
+}
+
+/* --- EXISTING PROGRESS/STATUS STYLES (ENHANCED) --- */
+
+/* Progress Bar Colors (Kept from HTML for logic) */
+.low { background-color: #dc3545; }    /* Red - danger */
+.medium { background-color: #ffc107; } /* Yellow - warning */
+.high { background-color: #28a745; }   /* Green - success */
+
+.progress {
+    height: 30px; /* Slightly taller */
+    background-color: #e9ecef;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1); /* Inner shadow for depth */
+}
+.progress-bar {
+    height: 30px;
+    line-height: 30px;
+    border-radius: 15px; /* Matches container */
+    font-size: 0.95rem;
+    white-space: nowrap; /* Prevents wrap on small bars */
+}
+
+/* Status Line (Kept from HTML for logic) */
+.status-line {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 10px;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.status-likely {
+    background-color: #d4edda; /* Light Green */
+    color: #155724; /* Dark Green Text */
+    border-left: 6px solid #28a745;
+}
+.status-unlikely {
+    background-color: #f8d7da; /* Light Red */
+    color: #721c24; /* Dark Red Text */
+    border-left: 6px solid #dc3545;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 Placement Prediction Result</h1>
+        <nav>
+            <a href="/">🏠 Home</a>
+        </nav>
+    </header>
+
+    <section class="result-section">
+        <h2>Prediction Summary</h2>
+        
+        <p><strong>Applied Company:</strong> {{ company|default('') }}</p>
+        <p>
+            <strong>Placement Probability:</strong> 
+            {% if prediction|default(0) < 40 %}
+                🔴 {{ prediction|default(0) }}% (Low chance)
+            {% elif prediction|default(0) < 70 %}
+                🟡 {{ prediction|default(0) }}% (Medium chance)
+            {% else %}
+                🟢 {{ prediction|default(0) }}% (High chance)
+            {% endif %}
+        </p>
+
+        <!-- Progress bar -->
+        <div class="progress">
+            <div class="progress-bar 
+                {% if prediction|default(0) < 40 %}low{% elif prediction|default(0) < 70 %}medium{% else %}high{% endif %}" 
+                style="width: {{ prediction|default(0) }}%;">
+                {{ prediction|default(0) }}%
+            </div>
+        </div>
+
+        <!-- 🌟 Placement Status line -->
+        {% if prediction|default(0) >= 50 %}
+            <div class="status-line status-likely">✅ Placement Status: Likely Placed</div>
+        {% else %}
+            <div class="status-line status-unlikely">❌ Placement Status: Unlikely Placed</div>
+        {% endif %}
+
+        <!-- New Academic Overview Section -->
+        <h3>🎓 Academic Overview</h3>
+        <div class="highlight-box">
+            <p><strong>SSC Percentage:</strong> {{ ssc_percentage|default('') }}%</p>
+            <p><strong>HSC Percentage:</strong> {{ hsc_percentage|default('') }}%</p>
+            <p><strong>Previous Semester Result:</strong> {{ prev_sem_result|default('') }}%</p>
+            <p><strong>Academic Performance:</strong> {{ academic_performance|default('') }}</p>
+            <p><strong>Extra Curricular Activity:</strong> {{ extra_curricular_activity|default('') }}</p>
+            <p><strong>Communication Skills:</strong> {{ communication|default('') }}</p>
+        </div>
+
+        <h3>💪 Your Strengths (from Resume):</h3>
+        <ul>
+            {% for skill in extracted_skills|default([]) %}
+                <li>{{ skill }}</li>
+            {% else %}
+                <li>No strong skills detected in resume.</li>
+            {% endfor %}
+        </ul>
+        
+        <h3>⚙️ Skill Gaps Identified:</h3>
+        <ul>
+            {% for skill in missing_skills|default([]) %}
+                <li>{{ skill }}</li>
+            {% else %}
+                <li>All key skills are present! 🎉</li>
+            {% endfor %}
+        </ul>
+
+        <h3>💡 Recommendations:</h3>
+        <ul>
+            {% if communication == 'Poor' or communication == 'Average' %}
+                <li>🎯 Improve communication skills via mock interviews and presentations.</li>
+            {% endif %}
+            {% if extra_curricular_activity == 'No' %}
+                <li>🤝 Participate in group projects or events to enhance teamwork skills.</li>
+            {% endif %}
+            <li>📜 Complete certifications in AI, Cloud, or Data Analytics to strengthen your profile.</li>
+            <li>📈 Maintain consistency in academic performance to improve placement probability.</li>
+        </ul>
+
+        <h3>🏢 Company Suggestions:</h3>
+        <ul>
+            <li>✅ High Fit: TCS, Infosys (good match with current skills)</li>
+            <li>⚠️ Medium Fit: Wipro (needs some cloud knowledge)</li>
+            <li>❌ Low Fit: Accenture (requires strong teamwork & communication)</li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>© 2025 Placement Cell | Arvind Gavali College of Engineering, Satara</p>
+    </footer>
+</body>
+</html>

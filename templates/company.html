@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Software Company Directory</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the Inter font and smooth background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc;
+        }
+        /* Custom card style for a cleaner look and subtle hover effect */
+        .company-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-height: 280px; /* Ensure cards have a similar, structured height */
+        }
+        .company-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        .explore-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .explore-btn:hover {
+            background-color: #45a049;
+        }
+
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e5bff', /* Slightly brighter blue for the button/badge look */
+                        'secondary-gray': '#4b5563',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen p-4 sm:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-10 p-6 bg-white rounded-xl shadow-lg">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-800 mb-2">
+                Global Software Leaders Directory
+            </h1>
+            <p class="text-lg text-secondary-gray mt-4 max-w-3xl mx-auto">
+                Discover major global companies, their core focus, and their official websites, presented in a clean directory format.
+            </p>
+        </header>
+
+        <!-- Company Data Grid (3 columns on large screens) -->
+        <div id="company-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            <!-- Card 1: Microsoft -->
+            <div class="company-card bg-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <h2 class="text-xl font-bold text-gray-800">Microsoft</h2>
+                        <!-- Tag style inspired by the screenshot -->
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full shadow-sm">Cloud/OS</span>
+                    </div>
+                    <span class="text-sm text-gray-500 block mb-4">Headquarters: Redmond, WA, US</span>
+                    <p class="text-gray-600 mb-6 text-sm">
+                        A multinational technology corporation known for its software products like Windows, Office Suite, and its powerful Azure cloud computing platform.
+                    </p>
+                </div>
+                <!-- Full-width button inspired by the screenshot -->
+                <a href="https://www.microsoft.com/" target="_blank" class="w-full text-center px-4 py-3 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-600 transition duration-150 shadow-md">
+                    Explore Site
+                </a>
+            </div>
+
+            <!-- Card 2: Oracle -->
+            <div class="company-card bg-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <h2 class="text-xl font-bold text-gray-800">Oracle</h2>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full shadow-sm">Database/ERP</span>
+                    </div>
+                    <span class="text-sm text-gray-500 block mb-4">Headquarters: Austin, TX, US</span>
+                    <p class="text-gray-600 mb-6 text-sm">
+                        Specializes in database software and technology, cloud engineered systems, and enterprise software products like ERP and CRM solutions.
+                    </p>
+                </div>
+                <a href="https://www.oracle.com/" target="_blank" class="w-full text-center px-4 py-3 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-600 transition duration-150 shadow-md">
+                    Explore Site
+                </a>
+            </div>
+
+            <!-- Card 3: Salesforce -->
+            <div class="company-card bg-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <h2 class="text-xl font-bold text-gray-800">Salesforce</h2>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full shadow-sm">CRM/SaaS</span>
+                    </div>
+                    <span class="text-sm text-gray-500 block mb-4">Headquarters: San Francisco, CA, US</span>
+                    <p class="text-gray-600 mb-6 text-sm">
+                        A leading provider of Customer Relationship Management (CRM) software delivered via the cloud, focusing on sales, service, marketing, and commerce.
+                    </p>
+                </div>
+                <a href="https://www.salesforce.com/" target="_blank" class="w-full text-center px-4 py-3 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-600 transition duration-150 shadow-md">
+                    Explore Site
+                </a>
+            </div>
+
+            <!-- Card 4: SAP -->
+            <div class="company-card bg-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <h2 class="text-xl font-bold text-gray-800">SAP</h2>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full shadow-sm">ERP/Business</span>
+                    </div>
+                    <span class="text-sm text-gray-500 block mb-4">Headquarters: Walldorf, Germany</span>
+                    <p class="text-gray-600 mb-6 text-sm">
+                        A European multinational software corporation that makes enterprise software to manage business operations and customer relations (ERP systems).
+                    </p>
+                </div>
+                <a href="https://www.sap.com/" target="_blank" class="w-full text-center px-4 py-3 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-600 transition duration-150 shadow-md">
+                    Explore Site
+                </a>
+            </div>
+
+            <!-- Card 5: Adobe -->
+            <div class="company-card bg-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <h2 class="text-xl font-bold text-gray-800">Adobe</h2>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs font-semibold rounded-full shadow-sm">Creative Suite</span>
+                    </div>
+                    <span class="text-sm text-gray-500 block mb-4">Headquarters: San Jose, CA, US</span>
+                    <p class="text-gray-600 mb-6 text-sm">
+                        Specializes in software for multimedia and creativity products (like Photoshop, Illustrator, and Premiere Pro) and digital marketing tools.
+                    </p>
+                </div>
+                <a href="https://www.adobe.com/" target="_blank" class="w-full text-center px-4 py-3 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-600 transition duration-150 shadow-md">
+                    Explore Site
+                </a>
+            </div>
+
+            <!-- Card 6: IBM -->
+            <div class="company-card bg-white p-6 rounded-xl shadow-md flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <h2 class="text-xl font-bold text-gray-800">IBM</h2>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs font-semibold rounded-full shadow-sm">AI/Consulting</span>
+                    </div>
+                    <span class="text-sm text-gray-500 block mb-4">Headquarters: Armonk, NY, US</span>
+                    <p class="text-gray-600 mb-6 text-sm">
+                        The International Business Machines Corporation focuses on IT consulting, cloud infrastructure (IBM Cloud), and software for AI and quantum computing.
+                    </p>
+                </div>
+                <a href="https://www.ibm.com/" target="_blank" class="w-full text-center px-4 py-3 bg-primary-blue text-white font-bold rounded-lg hover:bg-blue-600 transition duration-150 shadow-md">
+                    Explore Site
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 pt-6 border-t border-gray-300 text-gray-600 text-sm">
+            Data sourced from public company reports and financial news. Links are to the official company homepages.
+        </footer>
+
+    </div>
+
+</body>
+</html>
